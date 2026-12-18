@@ -1,0 +1,6 @@
+SAMPLE / DEMO CONTENT — NOT AN ACTUAL COMPANY POLICY
+Shipping and Delivery Procedures
+Select a shipping mode using service requirements, shipment characteristics, destination coverage and approved cost rules.
+Before dispatch, validate delivery address, package count, shipping documents and carrier booking reference.
+Record handover evidence and monitor milestone updates from the carrier's supported tracking feed. Escalate exceptions according to agreed service thresholds.
+Historical delivery outcomes are not live tracking events. Estimated delivery dates should only be displayed when a trusted carrier or operational source supplies them.

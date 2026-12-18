@@ -1,0 +1,7 @@
+SAMPLE / DEMO CONTENT — NOT AN ACTUAL COMPANY POLICY
+Inventory Management Guidelines
+Maintain an agreed reorder point for each stocked SKU. Record every receipt, issue, adjustment and transfer as a dated stock movement with a reference.
+Do not treat sales history as current stock. Reconcile physical counts against system balances and investigate variances.
+Low stock is a balance at or below the configured reorder level. Out of stock is a known zero balance. Unknown is not equivalent to zero.
+Inventory valuation in this demo is available quantity multiplied by the recorded unit cost or product price; the organization must define its accounting valuation method.
+These guidelines are illustrative sample content.

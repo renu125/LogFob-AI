@@ -1,0 +1,11 @@
+Product ID,Product name,Category,Warehouse ID,Available quantity,Reorder level,Unit cost,Stock status,Last updated date
+DEMO-P001,Industrial Safety Gloves,Safety Equipment,DEMO-WH01,420,100,4.25,In Stock,2026-12-01
+DEMO-P002,Pallet Wrap Roll,Packaging,DEMO-WH01,36,50,8.9,Low Stock,2026-12-01
+DEMO-P003,Barcode Scanner,Warehouse Technology,DEMO-WH02,18,8,74.0,In Stock,2026-12-02
+DEMO-P004,Corrugated Shipping Box,Packaging,DEMO-WH02,0,80,1.1,Out of Stock,2026-12-02
+DEMO-P005,High Visibility Vest,Safety Equipment,DEMO-WH01,95,30,12.5,In Stock,2026-12-03
+DEMO-P006,Reusable Shipping Tote,Handling Equipment,DEMO-WH03,24,30,19.75,Low Stock,2026-12-03
+DEMO-P007,Thermal Label Roll,Packaging,DEMO-WH02,260,75,3.2,In Stock,2026-12-04
+DEMO-P008,Hand Pallet Truck,Material Handling,DEMO-WH03,6,4,285.0,In Stock,2026-12-04
+DEMO-P009,Dock Safety Chock,Safety Equipment,DEMO-WH01,11,12,22.0,Low Stock,2026-12-05
+DEMO-P010,Stretch Film Dispenser,Packaging,DEMO-WH02,42,15,16.4,In Stock,2026-12-05

@@ -1,0 +1,7 @@
+SAMPLE / DEMO CONTENT — NOT AN ACTUAL COMPANY POLICY
+Supply Chain Best Practices
+Use shared definitions for order, shipment, delivery, stock availability and service-level metrics.
+Maintain traceable source data, role-appropriate access and audit trails for operational changes.
+Separate historical analytics, live operational feeds and synthetic demonstration records in dashboards and reports.
+Review forecast error over time and communicate uncertainty. Use exception management to prioritize delayed, incomplete or at-risk movements.
+This document is sample educational content, not company policy.
