@@ -1,0 +1,9 @@
+Supplier ID,Supplier name,Contact name,Email,Phone,Product category,Location,Supplier status,Demo performance score
+DEMO-S001,Northstar Packaging Demo,Alex Morgan,alex.morgan@example.invalid,+1-202-555-0101,Packaging,"Demo - Chicago, USA",Active,94.0
+DEMO-S002,Harborline Safety Demo,Jordan Lee,jordan.lee@example.invalid,+1-202-555-0102,Safety Equipment,"Demo - Seattle, USA",Active,91.5
+DEMO-S003,Apex Warehouse Systems Demo,Taylor Reed,taylor.reed@example.invalid,+1-202-555-0103,Warehouse Technology,"Demo - Austin, USA",Active,88.0
+DEMO-S004,BlueRoute Handling Demo,Casey Patel,casey.patel@example.invalid,+1-202-555-0104,Material Handling,"Demo - Denver, USA",Active,86.5
+DEMO-S005,Meridian Freight Supplies Demo,Riley Chen,riley.chen@example.invalid,+1-202-555-0105,Shipping Supplies,"Demo - Boston, USA",On Hold,72.0
+DEMO-S006,Summit Industrial Goods Demo,Avery Kim,avery.kim@example.invalid,+1-202-555-0106,Industrial Supplies,"Demo - Phoenix, USA",Active,90.0
+DEMO-S007,Coastal Carton Demo,Morgan Diaz,morgan.diaz@example.invalid,+1-202-555-0107,Packaging,"Demo - Miami, USA",Active,83.0
+DEMO-S008,Vector Logistics Equipment Demo,Jamie Brooks,jamie.brooks@example.invalid,+1-202-555-0108,Warehouse Technology,"Demo - Portland, USA",Inactive,79.5

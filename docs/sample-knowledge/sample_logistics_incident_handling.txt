@@ -1,0 +1,6 @@
+SAMPLE / DEMO CONTENT — NOT AN ACTUAL COMPANY POLICY
+Logistics Incident Handling
+Record the incident reference, time reported, affected shipment or order, observable facts, customer impact and assigned owner.
+Classify the incident using the organization's approved taxonomy. Preserve relevant documents and communications.
+Agree containment actions, stakeholder updates and next review time. Record the root cause only after investigation.
+Close an incident after actions are verified and supporting evidence is attached. These steps are illustrative and require local approval.

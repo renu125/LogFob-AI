@@ -1,0 +1,10 @@
+SAMPLE / DEMO CONTENT — NOT AN ACTUAL COMPANY POLICY
+Warehouse Operating Procedures
+Purpose: Illustrate a basic receiving, put-away, picking, packing and dispatch workflow.
+1. Receiving: Compare incoming goods with the purchase order and delivery note. Record visible damage and quantity discrepancies before acceptance.
+2. Put-away: Assign a location based on product class, handling requirements, turnover and available capacity. Scan the product and bin identifiers.
+3. Picking: Pick against an approved order list. Verify SKU and quantity at each pick location.
+4. Packing: Use packaging appropriate to the product and transport mode. Record package count and shipment reference.
+5. Dispatch: Confirm carrier handover and retain proof of dispatch.
+6. Exceptions: Quarantine damaged or unidentified stock and escalate to the warehouse supervisor.
+This sample is for software demonstration and must be adapted and approved before operational use.

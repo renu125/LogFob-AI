@@ -1,0 +1,10 @@
+SAMPLE / DEMO CONTENT — NOT AN ACTUAL COMPANY POLICY
+Order Fulfilment Process
+1. Validate the order and payment/authorization status.
+2. Confirm product availability from a current inventory source.
+3. Allocate stock and generate picking instructions.
+4. Pick, scan and verify each order line.
+5. Pack, label and create carrier documentation.
+6. Record carrier handover and shipment reference.
+7. Monitor supported delivery milestones and capture proof of delivery.
+If inventory is unknown, do not promise availability. This sample is not an approved company procedure.
