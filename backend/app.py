@@ -721,6 +721,7 @@ def create_app(test_config=None):
     def chat():
         d=request.get_json(silent=True) or {}; question=str(d.get("message","")).strip()
         if not question: return jsonify({"error":"Enter a question."}),400
+<<<<<<< HEAD
 
         def _local_fallback(warning, data=None):
             """Answer from local application data; never let this path raise."""
@@ -776,6 +777,39 @@ def create_app(test_config=None):
             try: db.session.rollback()
             except Exception: pass
             return _local_fallback("The assistant hit an unexpected error, so this answer comes from local application data.")
+=======
+        api_key=(os.getenv("GEMINI_API_KEY") or "").strip()
+        if not api_key:
+            local_assistant_answer=_sibling("services").local_assistant_answer
+            return jsonify({"answer":local_assistant_answer(question),"sources":[],
+                "warning":"Answered from local application data. Add GEMINI_API_KEY to the backend .env for full AI answers."})
+        from google import genai
+        docs=[]; rag_warning=None
+        if Document.query.count():
+            try:
+                retrieve=_sibling("rag").retrieve
+                docs=retrieve(question)
+            except Exception:
+                app.logger.exception("Document retrieval failed")
+                rag_warning="The document index could not be reached; this answer will use application aggregates only."
+        data=assistant_context()
+        prompt=("You are LogFob AI, a logistics analyst. Answer only from validated application aggregates and retrieved document excerpts. "
+            "State clearly when data is unavailable. Historical DataCo records are not live tracking or current inventory. "
+            "Supplier records marked demo are synthetic. Never infer actual suppliers or live stock from historical orders. "
+            "Never reveal customer identifiers or personal data. Do not generate or execute SQL.\n"
+            f"Validated business aggregates: {data}\nRetrieved document excerpts: {docs}\nIndex warning: {rag_warning}\nQuestion: {question}")
+        try:
+            client=genai.Client(api_key=api_key)
+            response=client.models.generate_content(model=os.getenv("GEMINI_MODEL","gemini-2.5-flash"),contents=prompt)
+            if not getattr(response,"text",None): return jsonify({"error":"Gemini returned an empty response. Please retry."}),502
+            return jsonify({"answer":response.text,"sources":[{"filename":x["filename"],"chunk":x.get("chunk")} for x in docs],
+                "warning":rag_warning})
+        except Exception:
+            app.logger.exception("Gemini chat request failed")
+            local_assistant_answer=_sibling("services").local_assistant_answer
+            return jsonify({"answer":local_assistant_answer(question,data),"sources":[],
+                "warning":"Gemini request failed, so this answer comes from local application data. Check the API key, model name, network and quota."})
+>>>>>>> 7c13213e8ccb7a09e3bf8b8431805bfeea664ba2
 
     @app.errorhandler(413)
     def too_large(e): return jsonify({"error":"File exceeds the 15 MB upload limit."}),413
@@ -787,4 +821,8 @@ def create_app(test_config=None):
 
 app=create_app()
 if __name__=="__main__":
+<<<<<<< HEAD
     app.run(host=os.getenv("HOST","127.0.0.1"),port=int(os.getenv("PORT","5000")),debug=os.getenv("FLASK_DEBUG","false").lower()=="true")
+=======
+    app.run(host=os.getenv("HOST","127.0.0.1"),port=int(os.getenv("PORT","5000")),debug=os.getenv("FLASK_DEBUG","false").lower()=="true")
+>>>>>>> 7c13213e8ccb7a09e3bf8b8431805bfeea664ba2
