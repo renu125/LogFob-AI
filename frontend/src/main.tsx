@@ -1,1 +1,1 @@
-import React from 'react';import{createRoot}from'react-dom/client';import App from './App';import './style.css';createRoot(document.getElementById('root')!).render(<React.StrictMode><App/></React.StrictMode>);
+import React from 'react';import{createRoot}from'react-dom/client';import App from './App';import './style.css';import './enhance.css';import {initTheme,LoginThemeToggle} from './theme';initTheme();createRoot(document.getElementById('root')!).render(<React.StrictMode><App/><LoginThemeToggle/></React.StrictMode>);

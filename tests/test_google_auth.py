@@ -66,7 +66,7 @@ def client():
     os.unlink(path)
 
 
-def google(client, token):
+def google_raw(client, token):
     return client.post("/api/auth/google", json={"credential": token})
 
 
@@ -168,3 +168,27 @@ def test_quoted_env_values_are_accepted(client, monkeypatch):
     monkeypatch.setenv("GOOGLE_CLIENT_ID", f'"{CLIENT_ID}"')
     monkeypatch.setenv("GOOGLE_ALLOWED_EMAILS", f'"{EMAIL}"')
     assert google(client, make_token()).status_code == 200
+
+
+def google(client, token):
+    """Google sign-in, finishing the new-user credentials step when asked."""
+    r = google_raw(client, token)
+    if (r.get_json() or {}).get("needs_credentials"):
+        r = client.post("/api/auth/register", json={"username": "newuser", "password": "p" * 12, "confirm_password": "p" * 12})
+        r.status_code = 200 if r.status_code == 201 else r.status_code
+    return r
+
+
+def test_new_google_user_must_create_credentials_then_can_use_password(client):
+    assert google_raw(client, make_token()).get_json()["needs_credentials"] is True
+    assert client.get("/api/products").status_code == 401
+    assert google(client, make_token()).status_code == 200
+    client.post("/api/auth/logout")
+    for name in ("newuser", EMAIL):
+        assert client.post("/api/auth/login", json={"username": name, "password": "p" * 12}).status_code == 200
+
+
+def test_register_needs_google_and_login_is_rate_limited(client):
+    assert client.post("/api/auth/register", json={}).status_code == 401
+    codes = [client.post("/api/auth/login", json={"username": "x", "password": "y"}).status_code for _ in range(6)]
+    assert codes == [401] * 5 + [429]
